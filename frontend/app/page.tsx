@@ -1,10 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Home() {
 
   const [url, setUrl] = useState("");
+  const [videos, setVideos] = useState([]);
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/videos")
+      .then((res) => res.json())
+      .then((data) => setVideos(data));
+  }, []);
 
   const generate = async () => {
 
@@ -23,7 +30,9 @@ export default function Home() {
 
     const data = await response.json();
 
-    alert(data.message);
+    alert(
+  `${data.message}\n${data.title}`
+);
   };
 
   return (
@@ -50,6 +59,18 @@ export default function Home() {
       >
         Generate Shorts
       </button>
+
+      <h2 className="text-2xl font-bold mt-8">
+        Downloaded Videos
+      </h2>
+
+      <ul className="mt-4">
+        {videos.map((video: any, index) => (
+        <li key={index}>
+          • {video.title}
+        </li>
+        ))}
+      </ul>
 
     </main>
   );
